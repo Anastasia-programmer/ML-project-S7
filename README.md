@@ -1,6 +1,6 @@
 # Precision Agriculture Monitoring — Part 1 (Data Preparation & Diagnostics)
 
-Master 1 Computer Science Mini-Project (2026–2027)  
+machine learning Mini-Project  
 **Task:** Multi-class classification of `environmental_condition` from IoT agricultural sensor data.  
 **Random seed:** `42` (fixed across all stochastic checks).
 
