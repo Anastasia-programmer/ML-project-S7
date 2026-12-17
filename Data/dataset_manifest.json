@@ -1,12 +1,11 @@
 {
-  "source": "Data/precision_agriculture_dataset.csv",
-  "script": "Source_Code/03_clean.py",
-  "random_state": 42,
+  "source": "data/precision_agriculture_dataset.csv",
+  "script": "src/03_clean.py",
   "n_rows": 15000,
   "n_columns_input": 33,
   "n_columns_clean": 26,
   "target": "environmental_condition",
-  "row_id": "sequential integer 1..n assigned in original row order, permanent across steps",
+  "row_id": "1..n assigned in original row order",
   "timestamp_frequency_min": 30.0,
   "target_distribution": {
     "Adverse": 3361,

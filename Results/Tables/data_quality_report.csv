@@ -1,69 +1,62 @@
-# shape: 15000 rows x 32 columns
-# target: environmental_condition
-# n_sensors: 30, n_zones: 5
-
-# section: dtypes
-column,dtype
-timestamp,str
-sensor_node_id,str
-field_zone,str
-latitude,float64
-longitude,float64
-crop_type,str
-growth_stage,str
-air_temperature_c,float64
-relative_humidity_pct,float64
-soil_temperature_c,float64
-soil_moisture_pct,float64
-soil_ph,float64
-soil_ec_ds_m,float64
-nitrogen_mg_kg,float64
-phosphorus_mg_kg,float64
-potassium_mg_kg,float64
-atmospheric_pressure_hpa,float64
-solar_radiation_w_m2,float64
-light_intensity_lux,float64
-wind_speed_m_s,float64
-wind_direction_deg,float64
-rainfall_mm,float64
-leaf_wetness_pct,float64
-co2_ppm,float64
-evapotranspiration_mm,float64
-irrigation_status,str
-irrigation_amount_l,float64
-water_flow_rate_l_min,float64
-battery_level_pct,float64
-signal_strength_dbm,float64
-sensor_status,str
-environmental_condition,str
-
-# section: target_distribution
-class,count,percentage
-Adverse,3361,22.41
-Dry_Stress,3557,23.71
-Heat_Stress,605,4.03
-High_Humidity,1094,7.29
-Optimal,6383,42.55
-
-# section: missing_values
-column,missing_count,missing_percentage
-
-# section: duplicates
-duplicated_rows,duplicated_timestamps
-0,0
-
-# section: invalid_values
-column,min,max,allowed_min,allowed_max,out_of_range_count
-soil_moisture_pct,10.0,95.0,0,100,0
-relative_humidity_pct,30.0,98.0,0,100,0
-soil_ph,4.5,8.5,0,14,0
-air_temperature_c,15.0,39.61,-50,60,0
-soil_temperature_c,14.0,38.0,-50,60,0
-nitrogen_mg_kg,15.0,150.0,0,1000,0
-phosphorus_mg_kg,10.0,100.0,0,1000,0
-potassium_mg_kg,20.0,160.0,0,1000,0
-battery_level_pct,10.0,100.0,0,100,0
-
-# section: timestamp_checks
-timestamp_parsed_ok,chronological_in_original_order,min_gap_minutes,max_gap_minutes,gaps_not_30min,duplicate_timestamps,time_range_start,time_range_end
-True,True,30.0,30.0,0,0,2024-01-01 00:00:00,2024-11-08 11:30:00
+check,item,value,details
+shape,rows,15000,
+shape,columns,32,
+target,column,environmental_condition,
+target,n_sensors,30,
+target,n_zones,5,
+dtypes,timestamp,str,
+dtypes,sensor_node_id,str,
+dtypes,field_zone,str,
+dtypes,latitude,float64,
+dtypes,longitude,float64,
+dtypes,crop_type,str,
+dtypes,growth_stage,str,
+dtypes,air_temperature_c,float64,
+dtypes,relative_humidity_pct,float64,
+dtypes,soil_temperature_c,float64,
+dtypes,soil_moisture_pct,float64,
+dtypes,soil_ph,float64,
+dtypes,soil_ec_ds_m,float64,
+dtypes,nitrogen_mg_kg,float64,
+dtypes,phosphorus_mg_kg,float64,
+dtypes,potassium_mg_kg,float64,
+dtypes,atmospheric_pressure_hpa,float64,
+dtypes,solar_radiation_w_m2,float64,
+dtypes,light_intensity_lux,float64,
+dtypes,wind_speed_m_s,float64,
+dtypes,wind_direction_deg,float64,
+dtypes,rainfall_mm,float64,
+dtypes,leaf_wetness_pct,float64,
+dtypes,co2_ppm,float64,
+dtypes,evapotranspiration_mm,float64,
+dtypes,irrigation_status,str,
+dtypes,irrigation_amount_l,float64,
+dtypes,water_flow_rate_l_min,float64,
+dtypes,battery_level_pct,float64,
+dtypes,signal_strength_dbm,float64,
+dtypes,sensor_status,str,
+dtypes,environmental_condition,str,
+target_distribution,Adverse,3361,22.41%
+target_distribution,Dry_Stress,3557,23.71%
+target_distribution,Heat_Stress,605,4.03%
+target_distribution,High_Humidity,1094,7.29%
+target_distribution,Optimal,6383,42.55%
+duplicates,duplicated_rows,0,
+duplicates,duplicated_timestamps,0,
+invalid_values,soil_moisture_pct,0,"range [0, 100], observed [10.0, 95.0]"
+invalid_values,relative_humidity_pct,0,"range [0, 100], observed [30.0, 98.0]"
+invalid_values,soil_ph,0,"range [0, 14], observed [4.5, 8.5]"
+invalid_values,air_temperature_c,0,"range [-50, 60], observed [15.0, 39.61]"
+invalid_values,soil_temperature_c,0,"range [-50, 60], observed [14.0, 38.0]"
+invalid_values,nitrogen_mg_kg,0,"range [0, 1000], observed [15.0, 150.0]"
+invalid_values,phosphorus_mg_kg,0,"range [0, 1000], observed [10.0, 100.0]"
+invalid_values,potassium_mg_kg,0,"range [0, 1000], observed [20.0, 160.0]"
+invalid_values,battery_level_pct,0,"range [0, 100], observed [10.0, 100.0]"
+timestamp_checks,timestamp_parsed_ok,True,
+timestamp_checks,chronological_in_original_order,True,
+timestamp_checks,min_gap_minutes,30.0,
+timestamp_checks,max_gap_minutes,30.0,
+timestamp_checks,gaps_not_30min,0,
+timestamp_checks,duplicate_timestamps,0,
+timestamp_checks,time_range_start,2024-01-01 00:00:00,
+timestamp_checks,time_range_end,2024-11-08 11:30:00,
