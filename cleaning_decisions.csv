@@ -1,0 +1,7 @@
+rule,column,action,reason,evidence,fixed_or_learned
+irrigation_status reveals target,irrigation_status,remove from predictors,Irrigation is an action taken because of conditions; it leaks the label.,dominant-class accuracy vs target = 0.6627; On iff Dry_Stress.,fixed
+irrigation_amount_l reveals target,irrigation_amount_l,remove from predictors,Scaled copy of irrigation_status; leaks the label.,dominant-class accuracy vs target = 0.6627; > 0 iff Dry_Stress.,fixed
+water_flow_rate_l_min reveals target,water_flow_rate_l_min,remove from predictors,Scaled copy of irrigation_status; leaks the label.,dominant-class accuracy vs target = 0.6627; > 0 iff Dry_Stress.,fixed
+soil_moisture_pct retained as predictor,soil_moisture_pct,keep,"Legitimate sensor measurement behind the Dry_Stress threshold, not the action itself.",Dry_Stress == soil_moisture_pct <= 35 for 15000 of 15000 rows.,fixed
+"timestamp, coordinates, sensor_node_id, field_zone kept as metadata","timestamp, latitude, longitude, sensor_node_id, field_zone",metadata only,"Identifiers and context columns; not sensor measurements, never predictors.",5 columns moved to data_metadata.csv.,fixed
+no rows removed,all,none,"No missing values, no duplicated rows, no duplicated timestamps, no out-of-range values.",15000 rows retained unchanged.,fixed
