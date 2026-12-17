@@ -1,9 +1,9 @@
 {
-  "source": "data/precision_agriculture_dataset.csv",
-  "script": "src/02_clean.py",
+  "source": "Data/precision_agriculture_dataset.csv",
+  "script": "Source_Code/03_clean.py",
   "random_state": 42,
   "n_rows": 15000,
-  "n_columns_input": 32,
+  "n_columns_input": 33,
   "n_columns_clean": 26,
   "target": "environmental_condition",
   "row_id": "sequential integer 1..n assigned in original row order, permanent across steps",
@@ -51,5 +51,5 @@
     "signal_strength_dbm",
     "sensor_status"
   ],
-  "cleaning_decisions_file": "cleaning_decisions.csv"
+  "cleaning_decisions_file": "Results/Tables/cleaning_decisions.csv"
 }

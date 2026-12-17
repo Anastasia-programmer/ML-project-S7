@@ -4,10 +4,13 @@ import json
 import matplotlib.pyplot as plt
 
 # Clean the raw precision agriculture dataset.
-# The raw file data/precision_agriculture_dataset.csv is never modified.
-df = pd.read_csv("data/precision_agriculture_dataset.csv")
+# The raw file Data/precision_agriculture_dataset.csv is never modified.
+df = pd.read_csv("Data/precision_agriculture_dataset.csv")
 
+# Confirm the target column exists before anything else.
 target = "environmental_condition"
+assert target in df.columns, f"Target column '{target}' not found"
+
 random_state = 42
 
 # Permanent row identifier, stable across all cleaning and split steps.
@@ -46,16 +49,38 @@ freq_min = float(diffs.value_counts().idxmax().total_seconds() / 60.0)
 
 n_rows = int(len(df))
 
+# Data-quality evidence: missing values, duplicated rows, duplicated timestamps,
+# out-of-range physical values.
+missing_count = int(df.isna().sum().sum())
+dup_rows = int(df.duplicated().sum())
+dup_timestamps = int(df["timestamp"].duplicated().sum())
+
+range_checks = {
+    "soil_moisture_pct": (0, 100),
+    "relative_humidity_pct": (0, 100),
+    "soil_ph": (0, 14),
+    "air_temperature_c": (-50, 60),
+    "soil_temperature_c": (-50, 60),
+    "nitrogen_mg_kg": (0, 1000),
+    "phosphorus_mg_kg": (0, 1000),
+    "potassium_mg_kg": (0, 1000),
+    "battery_level_pct": (0, 100),
+}
+out_of_range_total = 0
+for col, (lo, hi) in range_checks.items():
+    if col in df.columns:
+        out_of_range_total += int(((df[col] < lo) | (df[col] > hi)).sum())
+
 # 1. data_clean.csv: row_id, timestamp, target, retained raw predictors.
 clean_cols = ["row_id", "timestamp", target] + predictor_cols
 data_clean = df[clean_cols].copy()
-data_clean.to_csv("data_clean.csv", index=False)
+data_clean.to_csv("Data/data_clean.csv", index=False)
 
 # 2. data_metadata.csv: row_id plus audit metadata columns.
 data_metadata = df[["row_id"] + metadata_cols].copy()
-data_metadata.to_csv("data_metadata.csv", index=False)
+data_metadata.to_csv("Data/data_metadata.csv", index=False)
 
-# 3. cleaning_decisions.csv: one row per cleaning rule.
+# 3. cleaning_decisions.csv: one row per cleaning rule (a table -> Results/Tables/).
 decisions = [
     {
         "rule": "irrigation_status reveals target",
@@ -94,27 +119,27 @@ decisions = [
         "column": "timestamp, latitude, longitude, sensor_node_id, field_zone",
         "action": "metadata only",
         "reason": "Identifiers and context columns; not sensor measurements, never predictors.",
-        "evidence": f"{len(metadata_cols) + 1} columns moved to data_metadata.csv.",
+        "evidence": f"{len(metadata_cols) + 1} columns moved to Data/data_metadata.csv.",
         "fixed_or_learned": "fixed",
     },
     {
         "rule": "no rows removed",
         "column": "all",
         "action": "none",
-        "reason": "No missing values, no duplicated rows, no duplicated timestamps, no out-of-range values.",
+        "reason": f"No missing values ({missing_count}), no duplicated rows ({dup_rows}), no duplicated timestamps ({dup_timestamps}), no out-of-range physical values ({out_of_range_total}).",
         "evidence": f"{n_rows} rows retained unchanged.",
         "fixed_or_learned": "fixed",
     },
 ]
-pd.DataFrame(decisions).to_csv("cleaning_decisions.csv", index=False)
+pd.DataFrame(decisions).to_csv("Results/Tables/cleaning_decisions.csv", index=False)
 
 # 4. dataset_manifest.json
 manifest = {
-    "source": "data/precision_agriculture_dataset.csv",
-    "script": "src/02_clean.py",
+    "source": "Data/precision_agriculture_dataset.csv",
+    "script": "Source_Code/03_clean.py",
     "random_state": random_state,
     "n_rows": n_rows,
-    "n_columns_input": 32,
+    "n_columns_input": int(df.shape[1]),
     "n_columns_clean": len(clean_cols),
     "target": target,
     "row_id": "sequential integer 1..n assigned in original row order, permanent across steps",
@@ -123,9 +148,9 @@ manifest = {
     "removed_columns": drop_cols,
     "metadata_columns": metadata_cols,
     "predictor_columns": predictor_cols,
-    "cleaning_decisions_file": "cleaning_decisions.csv",
+    "cleaning_decisions_file": "Results/Tables/cleaning_decisions.csv",
 }
-with open("dataset_manifest.json", "w") as f:
+with open("Data/dataset_manifest.json", "w") as f:
     json.dump(manifest, f, indent=2)
 
 # 5. Exploratory_Data.csv: descriptive statistics for numeric variables.
@@ -136,7 +161,7 @@ stats["skewness"] = data_clean[numeric_cols].skew()
 stats["kurtosis"] = data_clean[numeric_cols].kurtosis()
 stats["missing_count"] = data_clean[numeric_cols].isna().sum()
 stats = stats.reset_index().rename(columns={"index": "column"})
-stats.to_csv("Exploratory_Data.csv", index=False)
+stats.to_csv("Data/Exploratory_Data.csv", index=False)
 
 # Figure: class distribution (plain matplotlib, title and axis labels).
 class_counts = df[target].value_counts().sort_index()
@@ -146,7 +171,7 @@ plt.title("Distribution of environmental_condition classes")
 plt.xlabel("Class")
 plt.ylabel("Number of rows")
 plt.tight_layout()
-plt.savefig("class_distribution.png", dpi=100)
+plt.savefig("Results/Figures/class_distribution.png", dpi=100)
 plt.close()
 
 print("data_clean.csv:", data_clean.shape)
